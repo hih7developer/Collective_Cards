@@ -1,0 +1,83 @@
+/* Feedback booklet */
+.fb { position: relative; background: var(--cc-cream); }
+.fb-stage { position: relative; padding: 60px 20px; }
+.fb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 5vw, 90px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.fb-art {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 620px);
+  margin-inline: auto;
+  isolation: isolate;
+}
+.fb-book {
+  display: block;
+  width: 100%;
+  aspect-ratio: 810 / 900;
+  max-height: 76vh;
+  object-fit: contain;
+  cursor: pointer;
+}
+.fb-book:focus-visible { outline: 3px solid var(--cc-clay); border-radius: 12px; }
+.fb-blob {
+  position: absolute;
+  inset: 4% 2% 6%;
+  width: 96%;
+  height: 90%;
+  z-index: -2;
+  overflow: visible;
+  animation: fb-breathe 8s ease-in-out infinite alternate;
+}
+.fb-fill { fill: #f0d5cc; }
+.fb-line { fill: none; stroke: #e6bfb2; stroke-width: 3; transform: translate(20px, -12px); }
+@keyframes fb-breathe { to { transform: rotate(5deg) scale(1.03); } }
+.fb-shadow {
+  position: absolute;
+  left: -6%;
+  bottom: 9%;
+  width: 55%;
+  height: 16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgb(60 40 35 / 0.3);
+  filter: blur(28px);
+  transform: rotate(14deg);
+}
+.fb-content p[data-type] { margin: 12px 0 24px; }
+.fb-content h2 em { display: inline; }
+.fb-content .btn { background-color: var(--cc-plum); }
+.fb-leaf {
+  position: absolute;
+  right: 0;
+  top: 22%;
+  width: clamp(60px, 7vw, 130px);
+  pointer-events: none;
+  transform-origin: bottom;
+  animation: cc-sway 5s ease-in-out infinite alternate;
+}
+
+/* typing */
+.fb-ch { opacity: 0; }
+.fb-ch.on { opacity: 1; }
+.fb-ch.caret { box-shadow: 2px 0 0 var(--cc-clay); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fb-step { opacity: 0; translate: 30px 0; transition: opacity 0.5s, translate 0.5s; }
+  .fb-step.on { opacity: 1; translate: 0 0; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .fb input, .fb select, .fb textarea { padding-block: 9px; }
+  .fb textarea { height: 80px; }
+  .fb form { gap: 10px; }
+}
+@media (max-width: 999px) {
+  .fb-grid { grid-template-columns: 1fr; }
+  .fb-art { width: min(100%, 560px); margin-inline: auto; }
+  .fb-leaf { display: none; }
+}

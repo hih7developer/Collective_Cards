@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <defs>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#ff3840"/>
+      <stop offset=".09" stop-color="#d90010"/>
+      <stop offset=".8" stop-color="#b8000c"/>
+      <stop offset="1" stop-color="#93000b"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" y1=".2" x2="1" y2=".36">
+      <stop stop-color="#730009"/>
+      <stop offset=".3" stop-color="#c0000d"/>
+      <stop offset=".57" stop-color="#f61a19"/>
+      <stop offset=".68" stop-color="#ff6242"/>
+      <stop offset=".8" stop-color="#e30812"/>
+      <stop offset="1" stop-color="#a0000e"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".15" y2="1">
+      <stop stop-color="#590007"/>
+      <stop offset=".47" stop-color="#930009"/>
+      <stop offset="1" stop-color="#e0030f"/>
+    </linearGradient>
+    <linearGradient id="tail" x2=".25" y2="1">
+      <stop stop-color="#590006"/>
+      <stop offset=".53" stop-color="#bd000c"/>
+      <stop offset=".9" stop-color="#ef1118"/>
+      <stop offset="1" stop-color="#ff6242"/>
+    </linearGradient>
+    <g id="loop">
+      <path fill="url(#tail)" d="M0 2Q16 18 40 40L29 38 28 50Q12 28-4 6Z"/>
+      <path fill="url(#fold)" d="M0 3Q17 11 38 18L28 20 33 27Q9 20 0 3"/>
+      <path fill="url(#fold)" d="M1 0C14-9 46-29 47-18L49 8Q43 15 1 3Z"/>
+      <path fill="url(#satin)" d="M0-2C16-10 43-27 47-19Q39-15 49-5C35 2 16-4 0 2Z"/>
+      <path fill="#500006" d="M3 0Q15-3 31 0L48 4 44 9 4 5Z"/>
+      <path fill="url(#satin)" d="M1 2C18-1 44 10 49 3L48 16C37 21 14 10 1 5Z"/>
+      <path fill="#ff4932" opacity=".6" d="M6 1Q14 0 31 4Q16 2 6 1"/>
+      <path fill="#730007" opacity=".6" d="M5 4Q13 5 23 10L5 6Z"/>
+    </g>
+  </defs>
+  <g transform="translate(84 48) rotate(36)">
+    <path fill="url(#band)" d="M-115-7H110V7H-115Z"/>
+    <use href="#loop"/>
+    <use href="#loop" transform="scale(-1 1) rotate(-4)"/>
+    <path fill="url(#fold)" d="M-8-4Q0-11 8-5L7 6Q0 11-7 6Z"/>
+    <path fill="url(#satin)" d="M-7-5Q2-9 7-4L5 6Q-1 4-7 7Q-4 1-7-5"/>
+  </g>
+</svg>

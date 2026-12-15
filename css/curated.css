@@ -1,0 +1,389 @@
+/* ===== Curated designs ===== */
+.cur {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(48px, 4.5vw, 72px) clamp(20px, 7vw, 130px);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(150 100 80 / 0.13) 1px, transparent 1.5px) 0 0 / 23px 29px,
+    linear-gradient(100deg, #f6ddd4, #fae9e1 45%, #f4e3da);
+}
+
+/* soft hills behind each side, sized from the design */
+.cur::before,
+.cur::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  z-index: -2;
+  /* stays behind the leaves and swirl */
+  pointer-events: none;
+}
+
+.cur::before {
+  left: 0;
+  width: 39%;
+  height: 80%;
+  background: url("../image/creat_vector.png") no-repeat left bottom / 100% 100%;
+  mix-blend-mode: multiply;
+}
+
+.cur::after {
+  right: 0;
+  width: 42%;
+  height: 96%;
+  background: url("../image/creat_vector1.png") no-repeat right bottom / 100% 100%;
+}
+
+.cur-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 110px);
+  max-width: 1350px;
+  margin-inline: auto;
+}
+
+/* positions match the design: 398 x 337 */
+.cur-art {
+  position: relative;
+  aspect-ratio: 398 / 337;
+  width: 100%;
+  max-width: 640px;
+}
+
+.cur .paper {
+  position: absolute;
+}
+
+.cur .paper img {
+  width: 100%;
+  filter: drop-shadow(0 14px 16px rgb(80 45 35 / 0.18));
+}
+
+.cur .paper-a {
+  left: 0;
+  top: 0;
+  width: 56%;
+  z-index: 2;
+}
+
+.cur .paper-b {
+  left: 36.2%;
+  top: 11.6%;
+  width: 63.8%;
+}
+
+.cur-shadow {
+  position: absolute;
+  left: 66%;
+  bottom: -2%;
+  width: 40%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgb(80 45 35 / 0.3);
+  filter: blur(14px);
+}
+
+.cur-kicker {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--cc-plum);
+  font-family: var(--cc-kicker);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.cur-text p {
+  max-width: 52ch;
+  margin: 18px 0 28px;
+}
+
+.cur-leaf,
+.cur-swirl {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cur-leaf {
+  bottom: 0;
+  height: 62%;
+  width: auto;
+  transform-origin: 50% 100%;
+}
+
+.cur-leaf-l {
+  left: 1.5%;
+  animation: leaf-l 3.6s ease-in-out infinite alternate;
+}
+
+.cur-leaf-r {
+  right: 0;
+  bottom: 18%;
+  height: 58%;
+  animation: leaf-r 4.2s ease-in-out infinite alternate;
+}
+
+.cur-swirl {
+  right: 0;
+  bottom: 8%;
+  width: 25%;
+}
+
+@keyframes leaf-l {
+  from {
+    rotate: -7deg;
+  }
+
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes leaf-r {
+  from {
+    rotate: 6deg;
+  }
+
+  to {
+    rotate: -8deg;
+  }
+}
+
+/* papers wait off both sides, fly in, then drift */
+.cur.anim .paper {
+  opacity: 0;
+}
+
+.cur.anim.go .paper-a {
+  animation:
+    fly-left 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+    drift-a 5s ease-in-out 1.5s infinite;
+}
+
+.cur.anim.go .paper-b {
+  animation:
+    fly-right 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards,
+    drift-b 6s ease-in-out 1.7s infinite;
+}
+
+@keyframes fly-left {
+  from {
+    opacity: 0;
+    transform: translate(-80vw, -90px) rotate(-55deg) rotateY(60deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fly-right {
+  from {
+    opacity: 0;
+    transform: translate(100vw, 60px) rotate(55deg) rotateY(-60deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift-a {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-12px) rotate(-2deg);
+  }
+}
+
+@keyframes drift-b {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(10px) rotate(2deg);
+  }
+}
+
+.ty-ch.wait {
+  opacity: 0;
+}
+
+.ty-ch.caret {
+  box-shadow: 2px 0 0 var(--cc-clay);
+}
+
+.cur.anim .btn {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity 0.5s, translate 0.5s, transform 0.3s, box-shadow 0.3s;
+}
+
+.cur.anim.typed .btn {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cur.anim .btn:focus-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ===== Three steps ===== */
+.steps {
+  position: relative;
+  background: var(--cc-cream);
+}
+
+.steps-stage {
+  padding: 70px 20px;
+}
+
+.steps h2 {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.steps h2 em {
+  display: inline;
+}
+
+.steps-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+   max-width: 80%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.steps .step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 30px 28px;
+  border-radius: 14px;
+  background: var(--cc-blush);
+  box-shadow: 0 10px 30px rgb(99 58 84 / 0.07);
+}
+
+.steps .step svg {
+  flex: 0 0 62px;
+  width: 62px;
+  fill: none;
+  stroke: var(--cc-plum);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.steps .step .num {
+  display: block;
+  font: 400 clamp(32px, 2.4vw, 42px)/1.1 var(--cc-serif);
+  color: var(--cc-plum);
+}
+
+.steps .step h3 {
+    font-family: 'Larken';
+    font-size: 26px;
+    margin: 6px 0 8px;
+    font-weight: 400;
+    color: var(--cc-ink);
+}
+
+.steps .step p {
+  font-size: 19px;
+  line-height: 1.48;
+}
+
+.steps .step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 18px);
+  top: calc(50% - 8px);
+  width: 14px;
+  height: 14px;
+  border: solid var(--cc-plum);
+  border-width: 3px 3px 0 0;
+  rotate: 45deg;
+  transition: opacity 0.4s, translate 0.4s;
+}
+
+/* each step lights up in turn: 1, then 2, then 3 */
+.steps.anim .step svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s;
+}
+
+.steps.anim .step .num {
+  opacity: 0.2;
+  scale: 0.8;
+  transform-origin: left;
+  transition: opacity 0.4s, scale 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.steps.anim .step:not(:last-child)::after {
+  opacity: 0;
+  translate: -12px 0;
+}
+
+.steps.anim .step.on svg path {
+  stroke-dashoffset: 0;
+}
+
+.steps.anim .step.on .num {
+  opacity: 1;
+  scale: 1;
+}
+
+.steps.anim .step.linked:not(:last-child)::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 999px) {
+  .cur-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cur-art {
+    margin-inline: auto;
+  }
+
+  .cur-leaf,
+  .cur-swirl {
+    opacity: 0.45;
+  }
+
+  .steps-row {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    max-width: 520px;
+  }
+
+  .steps .step:not(:last-child)::after {
+    left: calc(50% - 7px);
+    top: calc(100% + 12px);
+    rotate: 135deg;
+  }
+}
