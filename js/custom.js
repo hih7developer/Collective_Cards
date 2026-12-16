@@ -225,8 +225,27 @@ document.addEventListener("DOMContentLoaded", function () {
         section.classList.remove("stacking");
     };
 
-    stack();
-    requestAnimationFrame(() => section.classList.add("in"));
+    if (reduce || !("IntersectionObserver" in window)) {
+        section.classList.add("in");
+    } else {
+        stack();
+        // Keep the pile centered while images load or the grid changes columns.
+        const resize = "ResizeObserver" in window ? new ResizeObserver(stack) : null;
+        resize?.observe(grid);
+
+        const spread = () => {
+            observer.disconnect();
+            resize?.disconnect();
+            section.removeEventListener("focusin", spread);
+            section.classList.add("in");
+        };
+        const threshold = 0.45;
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.intersectionRatio >= threshold)) spread();
+        }, { threshold });
+        observer.observe(grid);
+        section.addEventListener("focusin", spread);
+    }
 
     // Card tilt: max 5deg, follows cursor, eases back on leave
     const hasHover = window.matchMedia("(hover: hover)").matches;

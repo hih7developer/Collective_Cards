@@ -2,7 +2,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* ---------- Curated: papers fly in, text types ---------- */
   const cur = document.querySelector('.cur');
-  if (cur && !still) {
+  if (cur && !still && 'IntersectionObserver' in window) {
     const chars = [];
     cur.querySelectorAll('[data-ty]').forEach(el => {
       // screen readers get the whole sentence, not single letters
@@ -32,7 +32,10 @@
     });
 
     cur.classList.add('anim');
-    requestAnimationFrame(() => {
+    const threshold = 0.2;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.intersectionRatio >= threshold)) return;
+      observer.disconnect();
       cur.classList.add('go');
       let i = 0;
       const type = () => {
@@ -43,7 +46,8 @@
         setTimeout(type, 18); // typing speed
       };
       setTimeout(type, 700);
-    });
+    }, { threshold });
+    observer.observe(cur);
   }
 
   /* ---------- Steps: stacked, then spread 1 > 2 > 3 ---------- */
